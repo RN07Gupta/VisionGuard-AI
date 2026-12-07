@@ -138,7 +138,7 @@ plt.savefig(
 )
 plt.show()
 
-So firstly I run this and then after
+# So firstly I run this and then after
 
 import re
 import pandas as pd
@@ -268,4 +268,4 @@ plt.savefig(
 
 plt.show()
 
-And at the end which graphs i can get
+# And at the end which graphs i can get
