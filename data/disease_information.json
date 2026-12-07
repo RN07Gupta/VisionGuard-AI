@@ -1,0 +1,54 @@
+
+{
+    "CNV": {
+        "name": "Choroidal Neovascularization",
+        "short_name": "CNV",
+        "description": "Choroidal neovascularization refers to the growth of abnormal blood vessels beneath the retina. It can be associated with retinal changes and vision problems.",
+        "category": "Retinal Condition",
+        "common_features": [
+            "Abnormal blood vessel growth",
+            "Retinal or subretinal fluid",
+            "Changes in retinal structure"
+        ],
+        "clinical_note": "The OCT appearance should be interpreted by a qualified eye-care professional together with clinical examination and other relevant findings."
+    },
+
+    "DME": {
+        "name": "Diabetic Macular Edema",
+        "short_name": "DME",
+        "description": "Diabetic macular edema is a retinal condition associated with diabetes in which fluid can accumulate in or around the macula.",
+        "category": "Diabetes-Associated Retinal Condition",
+        "common_features": [
+            "Retinal thickening",
+            "Fluid accumulation",
+            "Changes around the macula"
+        ],
+        "clinical_note": "Diagnosis and treatment decisions require assessment by a qualified eye-care professional and should consider the patient's clinical history."
+    },
+
+    "DRUSEN": {
+        "name": "Drusen",
+        "short_name": "DRUSEN",
+        "description": "Drusen are deposits that can appear beneath the retina and are commonly observed in retinal imaging. Their significance can vary depending on their characteristics and clinical context.",
+        "category": "Retinal Finding",
+        "common_features": [
+            "Small deposits beneath the retina",
+            "Changes in retinal layers",
+            "Variable size and distribution"
+        ],
+        "clinical_note": "The presence and significance of drusen should be evaluated by an eye-care professional."
+    },
+
+    "NORMAL": {
+        "name": "Normal Retina",
+        "short_name": "NORMAL",
+        "description": "The image is classified by the model as belonging to the normal class based on the patterns learned during training.",
+        "category": "Normal Class",
+        "common_features": [
+            "No major abnormal pattern detected by the model",
+            "Relatively preserved retinal structure"
+        ],
+        "clinical_note": "A model classification of NORMAL does not rule out every possible eye condition. Clinical evaluation remains important when symptoms or concerns are present."
+    }
+}
+

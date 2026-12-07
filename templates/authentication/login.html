@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Login | VisionGuard AI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/auth.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-page">
+
+
+    <!-- =====================================================
+         LEFT — LOGIN FORM
+         ===================================================== -->
+
+    <div class="auth-content">
+
+        <div class="auth-card reveal">
+
+
+            <!-- Small Label -->
+
+            <div class="auth-label">
+
+                VISIONGUARD AI
+
+            </div>
+
+
+            <!-- Heading -->
+
+            <h1 class="auth-title">
+
+                Welcome
+                <span>back.</span>
+
+            </h1>
+
+
+            <p class="auth-description">
+
+                Sign in to access your OCT image analysis
+                workspace and continue your VisionGuard
+                AI workflow.
+
+            </p>
+
+
+            <!-- =================================================
+                 LOGIN FORM
+                 ================================================= -->
+
+            <form method="POST"
+                  class="auth-form">
+
+                {% csrf_token %}
+
+
+                <!-- Username -->
+
+                <div class="auth-form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            @
+                        </span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="auth-form-group">
+
+                    <div class="password-label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                    </div>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            •
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            aria-label="Show password">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Django Error -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        {% if message.tags == "error" %}
+
+                            <div class="auth-error">
+
+                                <span class="error-icon">
+                                    !
+                                </span>
+
+                                <span>
+                                    {{ message }}
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="auth-submit">
+
+                    <span>
+                        Sign In
+                    </span>
+
+                    <span class="submit-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Register -->
+
+            <div class="auth-switch">
+
+                <span>
+                    Don't have an account?
+                </span>
+
+                <a href="{% url 'register' %}">
+                    Create one
+                </a>
+
+            </div>
+
+
+            <!-- Academic Notice -->
+
+            <div class="auth-notice">
+
+                <span class="notice-dot"></span>
+
+                Academic screening-support prototype
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RIGHT — VISUAL
+         ===================================================== -->
+
+    <div class="auth-visual">
+
+
+        <!-- Decorative rings -->
+
+        <div class="auth-orbit orbit-one"></div>
+
+        <div class="auth-orbit orbit-two"></div>
+
+
+        <!-- Main visual -->
+
+        <div class="auth-scan reveal delay-2">
+
+            <div class="auth-scan-header">
+
+                <span>
+                    VISIONGUARD / SYSTEM
+                </span>
+
+                <span class="system-status">
+
+                    <span></span>
+
+                    READY
+
+                </span>
+
+            </div>
+
+
+            <div class="auth-retina">
+
+                <div class="retina-wave wave-one"></div>
+
+                <div class="retina-wave wave-two"></div>
+
+                <div class="retina-wave wave-three"></div>
+
+                <div class="retina-wave wave-four"></div>
+
+
+                <div class="auth-scan-line"></div>
+
+            </div>
+
+
+            <div class="auth-scan-footer">
+
+                <div>
+
+                    <small>
+                        INPUT
+                    </small>
+
+                    <strong>
+                        OCT IMAGE
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        MODEL
+                    </small>
+
+                    <strong>
+                        EFFICIENTNETB0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Floating information -->
+
+        <div class="auth-floating-card floating-top">
+
+            <span>
+                AI WORKFLOW
+            </span>
+
+            <strong>
+                READY
+            </strong>
+
+        </div>
+
+
+        <div class="auth-floating-card floating-bottom">
+
+            <span>
+                ANALYSIS
+            </span>
+
+            <strong>
+                4 CLASSES
+            </strong>
+
+        </div>
+
+
+        <!-- Visual text -->
+
+        <div class="auth-visual-text">
+
+            <span>
+                STRUCTURE
+            </span>
+
+            <b>→</b>
+
+            <span>
+                PATTERN
+            </span>
+
+            <b>→</b>
+
+            <span>
+                PREDICTION
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordInput =
+        document.getElementById("password");
+
+    const passwordToggle =
+        document.getElementById("passwordToggle");
+
+
+    if (passwordInput && passwordToggle) {
+
+        passwordToggle.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    passwordInput.type === "password"
+                ) {
+
+                    passwordInput.type = "text";
+
+                    passwordToggle.textContent =
+                        "Hide";
+
+                    passwordToggle.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                } else {
+
+                    passwordInput.type = "password";
+
+                    passwordToggle.textContent =
+                        "Show";
+
+                    passwordToggle.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

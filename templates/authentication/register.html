@@ -1,0 +1,464 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Create Account | VisionGuard AI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/auth.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="register-page">
+
+    <!-- =====================================================
+         LEFT — REGISTER INTRO
+         ===================================================== -->
+
+    <div class="register-intro">
+
+        <div class="register-intro-content reveal">
+
+            <div class="auth-label">
+                VISIONGUARD AI
+            </div>
+
+            <h1 class="register-title">
+
+                Start your
+                <span>analysis.</span>
+
+            </h1>
+
+            <p class="register-description">
+
+                Create your VisionGuard AI account to access
+                OCT image analysis, disease classification,
+                explainable AI and analysis reports.
+
+            </p>
+
+
+            <div class="register-flow">
+
+                <div class="register-flow-item">
+
+                    <span class="flow-number">
+                        01
+                    </span>
+
+                    <div>
+                        <strong>
+                            Register
+                        </strong>
+
+                        <small>
+                            Create your patient profile
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="register-flow-item">
+
+                    <span class="flow-number">
+                        02
+                    </span>
+
+                    <div>
+                        <strong>
+                            Upload
+                        </strong>
+
+                        <small>
+                            Provide an OCT image
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="register-flow-item">
+
+                    <span class="flow-number">
+                        03
+                    </span>
+
+                    <div>
+                        <strong>
+                            Understand
+                        </strong>
+
+                        <small>
+                            View prediction and explanation
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-notice">
+
+                <span class="notice-dot"></span>
+
+                Academic screening-support prototype
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RIGHT — REGISTER FORM
+         ===================================================== -->
+
+    <div class="register-form-area">
+
+        <div class="register-card reveal">
+
+
+            <div class="register-card-header">
+
+                <div>
+
+                    <span class="register-section-label">
+                        CREATE ACCOUNT
+                    </span>
+
+                    <h2>
+                        Patient Registration
+                    </h2>
+
+                </div>
+
+                <div class="register-card-mark">
+                    VG
+                </div>
+
+            </div>
+
+
+            <p class="register-card-description">
+
+                Enter your details to create your
+                VisionGuard AI account.
+
+            </p>
+
+
+            <!-- =================================================
+                 FORM
+                 ================================================= -->
+
+            <form method="POST"
+                  class="register-form">
+
+                {% csrf_token %}
+
+
+                <!-- =============================================
+                     ACCOUNT DETAILS
+                     ============================================= -->
+
+                <div class="form-section-title">
+
+                    <span>01</span>
+
+                    Account Details
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Username -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% if form.username.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.username.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% if form.email.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.email.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Password
+                        </label>
+
+                        {{ form.password1 }}
+
+                        {% if form.password1.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.password1.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirm Password
+                        </label>
+
+                        {{ form.password2 }}
+
+                        {% if form.password2.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.password2.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     PATIENT DETAILS
+                     ============================================= -->
+
+                <div class="form-section-title patient-section">
+
+                    <span>02</span>
+
+                    Patient Details
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Full Name -->
+
+                    <div class="register-field full-width">
+
+                        <label for="{{ form.full_name.id_for_label }}">
+                            Full Name
+                        </label>
+
+                        {{ form.full_name }}
+
+                        {% if form.full_name.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.full_name.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Age -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.age.id_for_label }}">
+                            Age
+                        </label>
+
+                        {{ form.age }}
+
+                        {% if form.age.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.age.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Gender -->
+
+                    <div class="register-field">
+
+                        <label for="{{ form.gender.id_for_label }}">
+                            Gender
+                        </label>
+
+                        {{ form.gender }}
+
+                        {% if form.gender.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.gender.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Contact -->
+
+                    <div class="register-field full-width">
+
+                        <label for="{{ form.contact_number.id_for_label }}">
+                            Contact Number
+                        </label>
+
+                        {{ form.contact_number }}
+
+                        {% if form.contact_number.errors %}
+
+                            <div class="field-error">
+
+                                {{ form.contact_number.errors.0 }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Non-field errors -->
+
+                {% if form.non_field_errors %}
+
+                    <div class="auth-error">
+
+                        <span class="error-icon">
+                            !
+                        </span>
+
+                        <div>
+
+                            {% for error in form.non_field_errors %}
+
+                                {{ error }}
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="auth-submit register-submit">
+
+                    <span>
+                        Create Account
+                    </span>
+
+                    <span class="submit-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+            <!-- Login -->
+
+            <div class="auth-switch register-login-switch">
+
+                <span>
+                    Already have an account?
+                </span>
+
+                <a href="{% url 'login' %}">
+                    Sign in
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

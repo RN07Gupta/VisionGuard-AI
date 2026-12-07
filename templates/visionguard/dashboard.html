@@ -1,0 +1,4056 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Dashboard | VisionGuard AI
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard-page {
+    padding: 55px 5% 80px;
+    background: #F3F7F6;
+    min-height: calc(100vh - 76px);
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.dashboard-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #20B9AB;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.dashboard-kicker::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: #FF7B61;
+}
+
+.dashboard-title {
+    margin-top: 12px;
+    color: #05121B;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: -2.5px;
+}
+
+.dashboard-title span {
+    color: #20B9AB;
+}
+
+.dashboard-subtitle {
+    max-width: 620px;
+    margin-top: 14px;
+    color: #718287;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PROFILE CHIP
+   ========================================================= */
+
+.dashboard-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid #D8E4E1;
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #05121B;
+    color: #50D2C5;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.profile-info small {
+    display: block;
+    color: #8A9A98;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.profile-info strong {
+    display: block;
+    margin-top: 2px;
+    color: #102A36;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   MAIN GRID
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+
+/* =========================================================
+   ANALYSIS HERO
+   ========================================================= */
+
+.analysis-card {
+    position: relative;
+    min-height: 330px;
+    padding: 35px;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            135deg,
+            #05121B,
+            #081923 65%,
+            #102A36
+        );
+    box-shadow:
+        0 20px 50px
+        rgba(5,18,27,0.14);
+}
+
+.analysis-card::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: -180px;
+    top: -180px;
+    border: 1px solid rgba(80,210,197,0.13);
+    border-radius: 50%;
+}
+
+.analysis-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(80,210,197,0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(80,210,197,0.035) 1px,
+            transparent 1px
+        );
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.analysis-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.analysis-label {
+    color: #50D2C5;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+}
+
+.analysis-card h2 {
+    margin-top: 15px;
+    color: #FFFFFF;
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+.analysis-card h2 span {
+    color: #20B9AB;
+}
+
+.analysis-card p {
+    max-width: 460px;
+    margin-top: 15px;
+    color: #91A9A6;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   ANALYSIS BUTTON
+   ========================================================= */
+
+.analysis-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    padding: 13px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #20B9AB;
+    color: #05121B;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.analysis-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 25px
+        rgba(32,185,171,0.25);
+}
+
+.analysis-button span {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   AI VISUAL
+   ========================================================= */
+
+.dashboard-visual {
+    position: absolute;
+    right: 35px;
+    bottom: 35px;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(80,210,197,0.20);
+    border-radius: 50%;
+}
+
+.dashboard-visual::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(80,210,197,0.30);
+    border-radius: 50%;
+}
+
+.dashboard-visual::after {
+    content: "";
+    position: absolute;
+    inset: 55px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(80,210,197,0.45),
+            transparent 70%
+        );
+    box-shadow:
+        0 0 35px
+        rgba(32,185,171,0.18);
+}
+
+.visual-line {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    background: #50D2C5;
+    box-shadow:
+        0 0 12px
+        rgba(80,210,197,0.8);
+    animation:
+        dashboard-scan 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   PATIENT CARD
+   ========================================================= */
+
+.patient-card {
+    padding: 28px;
+    border: 1px solid #D9E5E2;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.card-label {
+    color: #20B9AB;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.patient-card h3 {
+    margin-top: 8px;
+    color: #05121B;
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+.patient-card-subtitle {
+    margin-top: 5px;
+    color: #899997;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PATIENT DETAILS
+   ========================================================= */
+
+.patient-details {
+    margin-top: 25px;
+}
+
+.patient-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E8EFED;
+}
+
+.patient-detail:last-child {
+    border-bottom: none;
+}
+
+.patient-detail span {
+    color: #899997;
+    font-size: 11px;
+}
+
+.patient-detail strong {
+    color: #102A36;
+    font-size: 12px;
+    text-align: right;
+}
+
+
+/* =========================================================
+   UPLOAD SECTION
+   ========================================================= */
+
+.upload-section {
+    display: none;
+    margin-top: 22px;
+}
+
+.upload-section.active {
+    display: block;
+    animation: upload-slide-in 0.35s ease;
+}
+
+.upload-card {
+    padding: 28px;
+    border: 1px solid #D9E5E2;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow:
+        0 12px 35px
+        rgba(5,18,27,0.06);
+}
+
+.upload-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.upload-label {
+    color: #20B9AB;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.upload-title {
+    margin-top: 7px;
+    color: #102A36;
+    font-size: 21px;
+    letter-spacing: -0.7px;
+}
+
+.upload-description {
+    margin-top: 5px;
+    color: #81918F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.upload-dropzone {
+    position: relative;
+    padding: 28px;
+    border: 1px dashed #BFD3CE;
+    border-radius: 12px;
+    background: #F7FAF9;
+    text-align: center;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.upload-dropzone:hover {
+    border-color: #20B9AB;
+    background: #F2F9F7;
+}
+
+.upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    background: #E8F7F4;
+    color: #20B9AB;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.upload-dropzone h4 {
+    color: #102A36;
+    font-size: 14px;
+}
+
+.upload-dropzone p {
+    margin-top: 6px;
+    color: #8A9B99;
+    font-size: 10px;
+}
+
+.upload-input-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    padding: 10px 15px;
+    border-radius: 7px;
+    background: #05121B;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.upload-input-label:hover {
+    transform: translateY(-1px);
+    background: #102A36;
+}
+
+.upload-input {
+    display: none;
+}
+
+.image-preview-wrapper {
+    display: none;
+    margin-top: 20px;
+}
+
+.image-preview-wrapper.active {
+    display: block;
+    animation: preview-fade-in 0.3s ease;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border: 1px solid #D9E5E2;
+    border-radius: 10px;
+    background: #05121B;
+}
+
+.selected-file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.selected-file-name {
+    color: #102A36;
+    font-size: 11px;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.selected-file-size {
+    flex-shrink: 0;
+    color: #8A9B99;
+    font-size: 10px;
+}
+
+.upload-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.analyze-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #20B9AB;
+    color: #05121B;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.analyze-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 9px 22px
+        rgba(32,185,171,0.22);
+}
+
+.analyze-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.upload-message {
+    min-height: 18px;
+    margin-top: 12px;
+    color: #718287;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.upload-message.error {
+    color: #D65C45;
+}
+
+.upload-message.success {
+    color: #159487;
+}
+
+
+/* =========================================================
+   PREDICTION RESULT
+   ========================================================= */
+
+.prediction-result-card {
+    display: none;
+    margin-top: 22px;
+    padding: 28px;
+    border: 1px solid #CDE5DF;
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF,
+            #F7FBFA
+        );
+    box-shadow:
+        0 14px 40px
+        rgba(5,18,27,0.07);
+}
+
+.prediction-result-card.active {
+    display: block;
+    animation: result-slide-in 0.45s ease;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.result-label {
+    color: #20B9AB;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.result-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #159487;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.result-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #20B9AB;
+    box-shadow:
+        0 0 9px
+        rgba(32,185,171,0.45);
+}
+
+.result-title {
+    margin-top: 8px;
+    color: #102A36;
+    font-size: 23px;
+    letter-spacing: -0.8px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.result-box {
+    padding: 18px;
+    border: 1px solid #DDE9E6;
+    border-radius: 11px;
+    background: #FFFFFF;
+}
+
+.result-box-label {
+    color: #899997;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.result-box-value {
+    margin-top: 8px;
+    color: #102A36;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+}
+
+.result-confidence-value {
+    color: #20B9AB;
+}
+
+
+/* =========================================================
+   PROBABILITY DISTRIBUTION
+   ========================================================= */
+
+.probability-section {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #E1ECE9;
+}
+
+.probability-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.probability-heading h4 {
+    color: #102A36;
+    font-size: 14px;
+    letter-spacing: -0.2px;
+}
+
+.probability-heading span {
+    color: #8A9B99;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.probability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.probability-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 58px;
+    align-items: center;
+    gap: 12px;
+}
+
+.probability-class {
+    color: #40545A;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.probability-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #E7EFED;
+}
+
+.probability-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background:
+        linear-gradient(
+            90deg,
+            #20B9AB,
+            #50D2C5
+        );
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.probability-value {
+    color: #102A36;
+    font-size: 10px;
+    font-weight: 900;
+    text-align: right;
+}
+
+.probability-note {
+    margin-top: 15px;
+    color: #8A9B99;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CAPABILITIES
+   ========================================================= */
+
+.capabilities-section {
+    margin-top: 22px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.section-heading h3 {
+    color: #102A36;
+    font-size: 17px;
+}
+
+.section-heading span {
+    color: #8A9B99;
+    font-size: 10px;
+}
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.capability-card {
+    padding: 23px;
+    border: 1px solid #D9E5E2;
+    border-radius: 12px;
+    background: #FFFFFF;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.capability-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(32,185,171,0.4);
+    box-shadow:
+        0 12px 30px
+        rgba(5,18,27,0.07);
+}
+
+.capability-number {
+    color: #FF7B61;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.capability-card h4 {
+    margin-top: 14px;
+    color: #102A36;
+    font-size: 14px;
+}
+
+.capability-card p {
+    margin-top: 7px;
+    color: #81918F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   SYSTEM STATUS
+   ========================================================= */
+
+.system-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    padding: 18px 22px;
+    border: 1px solid #D9E5E2;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.system-card-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.system-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20B9AB;
+    box-shadow:
+        0 0 12px
+        rgba(32,185,171,0.5);
+}
+
+.system-card strong {
+    display: block;
+    color: #102A36;
+    font-size: 11px;
+}
+
+.system-card small {
+    display: block;
+    margin-top: 3px;
+    color: #8A9B99;
+    font-size: 9px;
+}
+
+.system-model {
+    color: #20B9AB;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* =========================================================
+   IMAGE QUALITY ASSESSMENT
+   ========================================================= */
+
+.quality-section {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #E1ECE9;
+}
+
+.quality-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.quality-heading h4 {
+    color: #102A36;
+    font-size: 14px;
+    letter-spacing: -0.2px;
+}
+
+.quality-heading span {
+    color: #8A9B99;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.quality-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px 17px;
+    border: 1px solid #DDE9E6;
+    border-radius: 11px;
+    background: #FFFFFF;
+}
+
+.quality-status-label {
+    color: #899997;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.quality-status-value {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #E8F7F4;
+    color: #159487;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+}
+
+.quality-status-value.acceptable {
+    background: #FFF5E8;
+    color: #C47A22;
+}
+
+.quality-status-value.poor {
+    background: #FDEDEA;
+    color: #D65C45;
+}
+
+.quality-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.quality-metric {
+    padding: 14px;
+    border: 1px solid #DDE9E6;
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.quality-metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.quality-metric-label {
+    color: #899997;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.quality-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #E8F7F4;
+    color: #159487;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.quality-check.failed {
+    background: #FDEDEA;
+    color: #D65C45;
+}
+
+.quality-metric-value {
+    margin-top: 8px;
+    color: #102A36;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.quality-summary {
+    margin-top: 13px;
+    color: #8A9B99;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+
+    .quality-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .quality-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+{% comment %} new {% endcomment %}
+
+/* =========================================================
+   GRAD-CAM EXPLAINABLE AI
+   ========================================================= */
+
+.gradcam-section {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #E1ECE9;
+}
+
+.gradcam-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.gradcam-heading h4 {
+    color: #102A36;
+    font-size: 14px;
+    letter-spacing: -0.2px;
+}
+
+.gradcam-heading span {
+    color: #8A9B99;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.gradcam-description {
+    margin-bottom: 16px;
+    color: #81918F;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.gradcam-card {
+    padding: 18px;
+    border: 1px solid #DDE9E6;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.gradcam-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #05121B;
+}
+
+.gradcam-overlay-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.gradcam-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.gradcam-caption-label {
+    color: #102A36;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.gradcam-caption-value {
+    color: #20B9AB;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.gradcam-note {
+    margin-top: 12px;
+    color: #8A9B99;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.gradcam-section.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .gradcam-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gradcam-caption {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes dashboard-scan {
+    0% {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(60px);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+}
+
+@keyframes upload-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes preview-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes result-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-visual {
+        right: 60px;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .dashboard-page {
+        padding: 40px 6% 65px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-profile {
+        width: 100%;
+    }
+
+    .capabilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-card {
+        min-height: 380px;
+    }
+
+    .dashboard-visual {
+        right: 25px;
+        bottom: 25px;
+        width: 140px;
+        height: 140px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .analysis-card {
+        padding: 25px;
+    }
+
+    .analysis-card h2 {
+        font-size: 30px;
+    }
+
+    .dashboard-visual {
+        opacity: 0.45;
+    }
+
+    .patient-card,
+    .upload-card,
+    .prediction-result-card {
+        padding: 22px;
+    }
+
+    .system-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .upload-header,
+    .selected-file-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .upload-actions {
+        justify-content: stretch;
+    }
+
+    .analyze-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .probability-row {
+        grid-template-columns: 65px 1fr 52px;
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   GRAD-CAM EXPLAINABILITY
+   ========================================================= */
+
+.gradcam-section {
+
+    margin-top: 28px;
+
+    padding: 30px;
+
+    border: 1px solid #D8E4E1;
+
+    border-radius: 16px;
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 14px 35px rgba(
+            5,
+            18,
+            27,
+            0.05
+        );
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+
+}
+
+
+.gradcam-section.hidden {
+
+    display: none;
+
+}
+
+
+.gradcam-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.gradcam-label {
+
+    color: #20B9AB;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+
+.gradcam-title {
+
+    margin-top: 8px;
+
+    color: #05121B;
+
+    font-size: 26px;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.8px;
+
+}
+
+
+.gradcam-description {
+
+    max-width: 650px;
+
+    margin-top: 8px;
+
+    color: #718287;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+.gradcam-class-badge {
+
+    min-width: 145px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #D8E4E1;
+
+    border-radius: 10px;
+
+    background: #F3F7F6;
+
+    text-align: right;
+
+}
+
+
+.gradcam-class-badge span {
+
+    display: block;
+
+    color: #8A9A98;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.gradcam-class-badge strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #20B9AB;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+}
+
+
+/* =========================================================
+   THREE IMAGE GRID
+   ========================================================= */
+
+.gradcam-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 18px;
+
+}
+
+
+.gradcam-image-card {
+
+    overflow: hidden;
+
+    border: 1px solid #D8E4E1;
+
+    border-radius: 12px;
+
+    background: #F8FBFA;
+
+}
+
+
+.gradcam-image-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 15px 16px;
+
+    border-bottom: 1px solid #D8E4E1;
+
+    background: #FFFFFF;
+
+}
+
+
+.gradcam-number {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 28px;
+
+    height: 28px;
+
+    border-radius: 7px;
+
+    background: #05121B;
+
+    color: #50D2C5;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+}
+
+
+.gradcam-image-header h4 {
+
+    margin: 0;
+
+    color: #102A36;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.gradcam-image-header p {
+
+    margin-top: 3px;
+
+    color: #8A9A98;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   IMAGE CONTAINER
+   ========================================================= */
+
+.gradcam-image-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 230px;
+
+    padding: 12px;
+
+    background: #05121B;
+
+}
+
+
+.gradcam-result-image {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    border-radius: 7px;
+
+}
+
+
+/* =========================================================
+   EXPLANATION NOTE
+   ========================================================= */
+
+.gradcam-note {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    margin-top: 18px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #D8E4E1;
+
+    border-radius: 9px;
+
+    background: #F3F7F6;
+
+}
+
+
+.gradcam-note-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 21px;
+
+    height: 21px;
+
+    border-radius: 50%;
+
+    background: #20B9AB;
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+}
+
+
+.gradcam-note p {
+
+    color: #718287;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .gradcam-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .gradcam-header {
+
+        flex-direction: column;
+
+    }
+
+
+    .gradcam-class-badge {
+
+        text-align: left;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .gradcam-section {
+
+        padding: 20px;
+
+    }
+
+
+    .gradcam-title {
+
+        font-size: 22px;
+
+    }
+
+
+    .gradcam-image-wrapper {
+
+        min-height: 200px;
+
+    }
+
+}
+
+/* =========================================================
+   PDF REPORT ACTIONS
+   ========================================================= */
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #DDEDEA;
+}
+
+.report-button,
+.report-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.report-button {
+    border: none;
+    background: #20B9AB;
+    color: #05121B;
+    cursor: pointer;
+}
+
+.report-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 9px 22px
+        rgba(32, 185, 171, 0.22);
+}
+
+.report-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.report-download-button {
+    border: 1px solid #20B9AB;
+    background: #FFFFFF;
+    color: #159487;
+}
+
+.report-download-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 9px 22px
+        rgba(32, 185, 171, 0.14);
+}
+
+.report-button.hidden,
+.report-download-button.hidden {
+    display: none;
+}
+
+.report-message {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #718287;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.report-message.success {
+    color: #159487;
+}
+
+.report-message.error {
+    color: #D65C45;
+}
+
+@media (max-width: 700px) {
+    .report-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .report-button,
+    .report-download-button {
+        width: 100%;
+    }
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dashboard-page">
+
+
+    {% comment %} <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="dashboard-header reveal">
+
+        <div>
+
+            <div class="dashboard-kicker">
+                AI SCREENING WORKSPACE
+            </div>
+
+            <h1 class="dashboard-title">
+                Welcome,
+                <span>{{ patient.full_name|truncatewords:2 }}</span>
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Your VisionGuard AI workspace for OCT image
+                screening, model-assisted classification and
+                explainable analysis.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-profile">
+
+            <div class="profile-avatar">
+                {{ patient.full_name|first|upper }}
+            </div>
+
+            <div class="profile-info">
+
+                <small>
+                    Patient
+                </small>
+
+                <strong>
+                    {{ patient.full_name }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </header> {% endcomment %}
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="dashboard-header reveal">
+
+    <div>
+        <div class="dashboard-kicker">
+            AI SCREENING WORKSPACE
+        </div>
+
+        <h1 class="dashboard-title">
+            Welcome,
+            <span>{{ patient.full_name|truncatewords:2 }}</span>
+        </h1>
+
+        <p class="dashboard-subtitle">
+            Your VisionGuard AI workspace for OCT image
+            screening, model-assisted classification and
+            explainable analysis.
+        </p>
+
+        <a href="{% url 'analysis_history' %}"
+           class="history-navigation-button"
+           style="display: inline-flex; align-items: center;
+                  gap: 8px; margin-top: 16px; padding: 10px 16px;
+                  border-radius: 10px; text-decoration: none;
+                  font-weight: 600; border: 1px solid
+                  rgba(128, 128, 128, 0.4);">
+            <span aria-hidden="true">↺</span>
+            Analysis History
+        </a>
+    </div>
+
+    <div class="dashboard-profile">
+
+        <div class="profile-avatar">
+            {{ patient.full_name|first|upper }}
+        </div>
+
+        <div class="profile-info">
+            <small>Patient</small>
+            <strong>{{ patient.full_name }}</strong>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD
+         ===================================================== -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- =================================================
+             ANALYSIS CARD
+             ================================================= -->
+
+        <div class="analysis-card reveal">
+
+            <div class="analysis-content">
+
+                <div class="analysis-label">
+                    OCT IMAGE ANALYSIS
+                </div>
+
+
+                <h2>
+                    See the pattern.
+                    <span>Understand the prediction.</span>
+                </h2>
+
+
+                <p>
+                    Upload an OCT retinal image to analyze
+                    four classes — CNV, DME, DRUSEN and NORMAL —
+                    with model score and explainable AI support.
+                </p>
+
+
+                <button
+                    type="button"
+                    class="analysis-button"
+                    id="startAnalysisButton"
+                >
+                    Start New Analysis
+
+                    <span>
+                        →
+                    </span>
+                </button>
+
+            </div>
+
+
+            <div class="dashboard-visual">
+
+                <div class="visual-line"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PATIENT CARD
+             ================================================= -->
+
+        <div class="patient-card reveal">
+
+            <div class="card-label">
+                PATIENT PROFILE
+            </div>
+
+
+            <h3>
+                {{ patient.full_name }}
+            </h3>
+
+
+            <p class="patient-card-subtitle">
+                Registered VisionGuard AI user
+            </p>
+
+
+            <div class="patient-details">
+
+
+                <div class="patient-detail">
+
+                    <span>
+                        Username
+                    </span>
+
+                    <strong>
+                        {{ request.user.username }}
+                    </strong>
+
+                </div>
+
+
+                <div class="patient-detail">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        {{ request.user.email }}
+                    </strong>
+
+                </div>
+
+
+                <div class="patient-detail">
+
+                    <span>
+                        Age
+                    </span>
+
+                    <strong>
+                        {{ patient.age }}
+                    </strong>
+
+                </div>
+
+
+                <div class="patient-detail">
+
+                    <span>
+                        Gender
+                    </span>
+
+                    <strong>
+                        {{ patient.gender }}
+                    </strong>
+
+                </div>
+
+
+                <div class="patient-detail">
+
+                    <span>
+                        Contact
+                    </span>
+
+                    <strong>
+                        {{ patient.contact_number }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         UPLOAD SECTION
+         ===================================================== -->
+
+    <section
+        class="upload-section reveal"
+        id="uploadSection"
+    >
+
+        <div class="upload-card">
+
+            <div class="upload-header">
+
+                <div>
+
+                    <div class="upload-label">
+                        IMAGE INPUT
+                    </div>
+
+                    <h3 class="upload-title">
+                        Upload OCT Retinal Image
+                    </h3>
+
+                    <p class="upload-description">
+                        Select a JPG, JPEG or PNG OCT image
+                        for VisionGuard AI analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                id="predictionForm"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+                <div class="upload-dropzone">
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h4>
+                        Choose an OCT image
+                    </h4>
+
+                    <p>
+                        Supported formats: JPG, JPEG, PNG
+                    </p>
+
+
+                    <label
+                        for="octImageInput"
+                        class="upload-input-label"
+                    >
+                        Select Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="octImageInput"
+                        name="image"
+                        class="upload-input"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    >
+
+                </div>
+
+
+                <div
+                    class="image-preview-wrapper"
+                    id="imagePreviewWrapper"
+                >
+
+                    <img
+                        id="imagePreview"
+                        class="image-preview"
+                        alt="Selected OCT image preview"
+                    >
+
+
+                    <div class="selected-file-info">
+
+                        <span
+                            class="selected-file-name"
+                            id="selectedFileName"
+                        >
+                        </span>
+
+                        <span
+                            class="selected-file-size"
+                            id="selectedFileSize"
+                        >
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="upload-actions">
+
+                    <button
+                        type="submit"
+                        class="analyze-button"
+                        id="analyzeButton"
+                        disabled
+                    >
+                        Analyze Image
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="upload-message"
+                    id="uploadMessage"
+                >
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PREDICTION RESULT
+         ===================================================== -->
+
+    <section
+        class="prediction-result-card"
+        id="predictionResultCard"
+    >
+
+        <div class="result-header">
+
+            <div class="result-label">
+                ANALYSIS RESULT
+            </div>
+
+            <div class="result-status">
+
+                <span class="result-status-dot"></span>
+
+                Prediction Complete
+
+            </div>
+
+        </div>
+
+
+        <h3 class="result-title">
+            VisionGuard AI Prediction
+        </h3>
+
+
+        <div class="result-grid">
+
+
+            <div class="result-box">
+
+                <div class="result-box-label">
+                    Predicted Condition
+                </div>
+
+                <div
+                    class="result-box-value"
+                    id="predictedClass"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <div class="result-box-label">
+                    AI Confidence
+                </div>
+
+                <div
+                    class="result-box-value result-confidence-value"
+                    id="predictionConfidence"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             PROBABILITY DISTRIBUTION
+             ================================================= -->
+
+        <div class="probability-section">
+
+            <div class="probability-heading">
+
+                <h4>
+                    Class Probability Distribution
+                </h4>
+
+                <span>
+                    4-class model output
+                </span>
+
+            </div>
+
+
+            <div class="probability-list">
+
+
+                <!-- CNV -->
+
+                <div class="probability-row">
+
+                    <div class="probability-class">
+                        CNV
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-bar"
+                            id="probabilityBarCNV"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="probability-value"
+                        id="probabilityValueCNV"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <!-- DME -->
+
+                <div class="probability-row">
+
+                    <div class="probability-class">
+                        DME
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-bar"
+                            id="probabilityBarDME"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="probability-value"
+                        id="probabilityValueDME"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <!-- DRUSEN -->
+
+                <div class="probability-row">
+
+                    <div class="probability-class">
+                        DRUSEN
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-bar"
+                            id="probabilityBarDRUSEN"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="probability-value"
+                        id="probabilityValueDRUSEN"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <!-- NORMAL -->
+
+                <div class="probability-row">
+
+                    <div class="probability-class">
+                        NORMAL
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-bar"
+                            id="probabilityBarNORMAL"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="probability-value"
+                        id="probabilityValueNORMAL"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <p class="probability-note">
+                Probabilities represent the model output across
+                the four supported OCT image classes.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="quality-section">
+
+    <div class="quality-heading">
+        <h4>Image Quality Assessment</h4>
+        <span>OCT INPUT CHECK</span>
+    </div>
+
+    <div class="quality-status">
+
+        <div class="quality-status-label">
+            Overall Image Quality
+        </div>
+
+        <div
+            class="quality-status-value"
+            id="qualityStatus"
+        >
+            —
+        </div>
+
+    </div>
+
+    <div class="quality-metrics">
+
+        <div class="quality-metric">
+
+            <div class="quality-metric-top">
+
+                <div class="quality-metric-label">
+                    Resolution
+                </div>
+
+                <div
+                    class="quality-check"
+                    id="resolutionCheck"
+                >
+                    —
+                </div>
+
+            </div>
+
+            <div
+                class="quality-metric-value"
+                id="resolutionValue"
+            >
+                —
+            </div>
+
+        </div>
+
+
+        <div class="quality-metric">
+
+            <div class="quality-metric-top">
+
+                <div class="quality-metric-label">
+                    Brightness
+                </div>
+
+                <div
+                    class="quality-check"
+                    id="brightnessCheck"
+                >
+                    —
+                </div>
+
+            </div>
+
+            <div
+                class="quality-metric-value"
+                id="brightnessValue"
+            >
+                —
+            </div>
+
+        </div>
+
+
+        <div class="quality-metric">
+
+            <div class="quality-metric-top">
+
+                <div class="quality-metric-label">
+                    Contrast
+                </div>
+
+                <div
+                    class="quality-check"
+                    id="contrastCheck"
+                >
+                    —
+                </div>
+
+            </div>
+
+            <div
+                class="quality-metric-value"
+                id="contrastValue"
+            >
+                —
+            </div>
+
+        </div>
+
+
+        <div class="quality-metric">
+
+            <div class="quality-metric-top">
+
+                <div class="quality-metric-label">
+                    Sharpness
+                </div>
+
+                <div
+                    class="quality-check"
+                    id="sharpnessCheck"
+                >
+                    —
+                </div>
+
+            </div>
+
+            <div
+                class="quality-metric-value"
+                id="sharpnessValue"
+            >
+                —
+            </div>
+
+        </div>
+
+    </div>
+
+    <div
+        class="quality-summary"
+        id="qualitySummary"
+    >
+        —
+    </div>
+
+</div>
+
+
+
+
+
+
+<!-- =====================================================
+     GRAD-CAM EXPLAINABILITY
+     ===================================================== -->
+
+<section
+    class="gradcam-section hidden"
+    id="gradcamSection"
+>
+
+    <div class="gradcam-header">
+
+        <div>
+
+            <div class="gradcam-label">
+                EXPLAINABLE AI
+            </div>
+
+            <h3 class="gradcam-title">
+                Understand the prediction.
+            </h3>
+
+            <p class="gradcam-description">
+                Grad-CAM highlights the image regions that
+                contributed to the model's prediction.
+            </p>
+
+        </div>
+
+        <div class="gradcam-class-badge">
+
+            <span>
+                Predicted Condition
+            </span>
+
+            <strong id="gradcamPredictedClass">
+                —
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- =================================================
+         THREE VISUALIZATIONS
+         ================================================= -->
+
+    <div class="gradcam-grid">
+
+
+        <!-- ORIGINAL OCT -->
+
+        <article class="gradcam-image-card">
+
+            <div class="gradcam-image-header">
+
+                <span class="gradcam-number">
+                    01
+                </span>
+
+                <div>
+
+                    <h4>
+                        Original OCT
+                    </h4>
+
+                    <p>
+                        Uploaded retinal OCT image
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="gradcam-image-wrapper">
+
+                <img
+                    id="gradcamOriginalImage"
+                    class="gradcam-result-image"
+                    alt="Original OCT image"
+                >
+
+            </div>
+
+        </article>
+
+
+        <!-- HEATMAP -->
+
+        <article class="gradcam-image-card">
+
+            <div class="gradcam-image-header">
+
+                <span class="gradcam-number">
+                    02
+                </span>
+
+                <div>
+
+                    <h4>
+                        Grad-CAM Heatmap
+                    </h4>
+
+                    <p>
+                        Model activation regions
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="gradcam-image-wrapper">
+
+                <img
+                    id="gradcamHeatmapImage"
+                    class="gradcam-result-image"
+                    alt="Grad-CAM heatmap"
+                >
+
+            </div>
+
+        </article>
+
+
+        <!-- OVERLAY -->
+
+        <article class="gradcam-image-card">
+
+            <div class="gradcam-image-header">
+
+                <span class="gradcam-number">
+                    03
+                </span>
+
+                <div>
+
+                    <h4>
+                        OCT + Grad-CAM
+                    </h4>
+
+                    <p>
+                        Explainable prediction overlay
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="gradcam-image-wrapper">
+
+                <img
+                    id="gradcamOverlayImage"
+                    class="gradcam-result-image"
+                    alt="OCT image with Grad-CAM overlay"
+                >
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <!-- =================================================
+         EXPLANATION NOTE
+         ================================================= -->
+
+    <div class="gradcam-note">
+
+        <span class="gradcam-note-icon">
+            i
+        </span>
+
+        <p>
+            Warmer regions indicate stronger Grad-CAM
+            activation for the predicted class. This
+            visualization is intended to explain the
+            model's focus and does not replace clinical
+            interpretation.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="report-actions">
+    <button
+        type="button"
+        class="report-button"
+        id="generateReportButton"
+    >
+        Generate PDF Report
+        <span>↓</span>
+    </button>
+
+    <a
+        href="/reports/download/"
+        class="report-download-button hidden"
+        id="downloadReportButton"
+    >
+        Download PDF Report
+        <span>↓</span>
+    </a>
+</div>
+
+<div
+    class="report-message"
+    id="reportMessage"
+></div>
+
+
+    <!-- =====================================================
+         CAPABILITIES
+         ===================================================== -->
+
+    <section class="capabilities-section reveal">
+
+        <div class="section-heading">
+
+            <h3>
+                VisionGuard Capabilities
+            </h3>
+
+            <span>
+                AI-POWERED WORKFLOW
+            </span>
+
+        </div>
+
+
+        <div class="capabilities-grid">
+
+
+            <article class="capability-card">
+
+                <div class="capability-number">
+                    01
+                </div>
+
+                <h4>
+                    OCT Image Analysis
+                </h4>
+
+                <p>
+                    Process retinal OCT images using
+                    the project's trained deep learning model.
+                </p>
+
+            </article>
+
+
+            <article class="capability-card">
+
+                <div class="capability-number">
+                    02
+                </div>
+
+                <h4>
+                    4-Class Prediction
+                </h4>
+
+                <p>
+                    Classify an OCT image into CNV,
+                    DME, DRUSEN or NORMAL.
+                </p>
+
+            </article>
+
+
+            <article class="capability-card">
+
+                <div class="capability-number">
+                    03
+                </div>
+
+                <h4>
+                    Explainable AI
+                </h4>
+
+                <p>
+                    Use Grad-CAM visual explanations to
+                    highlight regions contributing to prediction.
+                </p>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SYSTEM STATUS
+         ===================================================== -->
+
+    <div class="system-card reveal">
+
+        <div class="system-card-info">
+
+            <span class="system-dot"></span>
+
+            <div>
+
+                <strong>
+                    VisionGuard AI System
+                </strong>
+
+                <small>
+                    Application interface is ready for analysis
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="system-model">
+            EFFICIENTNETB0
+        </div>
+
+    </div>
+
+
+</section>
+
+{% endblock %}
+
+
+
+
+{% block extra_js %}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    /* =========================================================
+       ELEMENT REFERENCES
+    ========================================================= */
+    const startAnalysisButton =
+        document.getElementById(
+            "startAnalysisButton"
+        );
+    const uploadSection =
+        document.getElementById(
+            "uploadSection"
+        );
+    const predictionForm =
+        document.getElementById(
+            "predictionForm"
+        );
+    const octImageInput =
+        document.getElementById(
+            "octImageInput"
+        );
+    const imagePreviewWrapper =
+        document.getElementById(
+            "imagePreviewWrapper"
+        );
+    const imagePreview =
+        document.getElementById(
+            "imagePreview"
+        );
+    const selectedFileName =
+        document.getElementById(
+            "selectedFileName"
+        );
+    const selectedFileSize =
+        document.getElementById(
+            "selectedFileSize"
+        );
+    const analyzeButton =
+        document.getElementById(
+            "analyzeButton"
+        );
+    const uploadMessage =
+        document.getElementById(
+            "uploadMessage"
+        );
+    const predictionResultCard =
+        document.getElementById(
+            "predictionResultCard"
+        );
+    const predictedClass =
+        document.getElementById(
+            "predictedClass"
+        );
+    const predictionConfidence =
+        document.getElementById(
+            "predictionConfidence"
+        );
+    /* =========================================================
+       PROBABILITY ELEMENTS
+    ========================================================= */
+    const probabilityClasses = [
+        "CNV",
+        "DME",
+        "DRUSEN",
+        "NORMAL"
+    ];
+    /* =========================================================
+       IMAGE QUALITY ELEMENTS
+    ========================================================= */
+    const qualityStatus =
+        document.getElementById(
+            "qualityStatus"
+        );
+    const resolutionValue =
+        document.getElementById(
+            "resolutionValue"
+        );
+    const brightnessValue =
+        document.getElementById(
+            "brightnessValue"
+        );
+    const contrastValue =
+        document.getElementById(
+            "contrastValue"
+        );
+    const sharpnessValue =
+        document.getElementById(
+            "sharpnessValue"
+        );
+    const resolutionCheck =
+        document.getElementById(
+            "resolutionCheck"
+        );
+    const brightnessCheck =
+        document.getElementById(
+            "brightnessCheck"
+        );
+    const contrastCheck =
+        document.getElementById(
+            "contrastCheck"
+        );
+    const sharpnessCheck =
+        document.getElementById(
+            "sharpnessCheck"
+        );
+    const qualitySummary =
+        document.getElementById(
+            "qualitySummary"
+        );
+    const qualitySection =
+        document.getElementById(
+            "qualitySection"
+        );
+    /* =========================================================
+       GRAD-CAM ELEMENTS
+    ========================================================= */
+    const gradcamSection =
+        document.getElementById(
+            "gradcamSection"
+        );
+    const gradcamOriginalImage =
+        document.getElementById(
+            "gradcamOriginalImage"
+        );
+    const gradcamHeatmapImage =
+        document.getElementById(
+            "gradcamHeatmapImage"
+        );
+    const gradcamOverlayImage =
+        document.getElementById(
+            "gradcamOverlayImage"
+        );
+    const gradcamPredictedClass =
+        document.getElementById(
+            "gradcamPredictedClass"
+        );
+    /* =========================================================
+       PDF REPORT ELEMENTS
+    ========================================================= */
+    const generateReportButton =
+        document.getElementById(
+            "generateReportButton"
+        );
+    const downloadReportButton =
+        document.getElementById(
+            "downloadReportButton"
+        );
+    const reportMessage =
+        document.getElementById(
+            "reportMessage"
+        );
+    /* =========================================================
+       APPLICATION STATE
+    ========================================================= */
+    window.latestVisionGuardPrediction =
+        null;
+    /* =========================================================
+       START NEW ANALYSIS
+       IMPORTANT: THIS WAS THE MISSING PART
+    ========================================================= */
+    if (
+        startAnalysisButton &&
+        uploadSection
+    ) {
+        startAnalysisButton.addEventListener(
+            "click",
+            function () {
+                uploadSection.classList.add(
+                    "active"
+                );
+                uploadSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        );
+    }
+    /* =========================================================
+       FILE SIZE FORMATTER
+    ========================================================= */
+    function formatFileSize(bytes) {
+        if (bytes < 1024) {
+            return bytes + " B";
+        }
+        if (
+            bytes <
+            1024 * 1024
+        ) {
+            return (
+                bytes / 1024
+            ).toFixed(1) + " KB";
+        }
+        return (
+            bytes /
+            (1024 * 1024)
+        ).toFixed(2) + " MB";
+    }
+    /* =========================================================
+       RESET PROBABILITY DISTRIBUTION
+    ========================================================= */
+    function resetProbabilityDistribution() {
+        probabilityClasses.forEach(
+            function (className) {
+                const bar =
+                    document.getElementById(
+                        "probabilityBar" +
+                        className
+                    );
+                const value =
+                    document.getElementById(
+                        "probabilityValue" +
+                        className
+                    );
+                if (bar) {
+                    bar.style.width =
+                        "0%";
+                }
+                if (value) {
+                    value.textContent =
+                        "—";
+                }
+            }
+        );
+    }
+    /* =========================================================
+       DISPLAY PROBABILITY DISTRIBUTION
+    ========================================================= */
+    function displayProbabilityDistribution(
+        probabilities
+    ) {
+        if (!probabilities) {
+            resetProbabilityDistribution();
+            return;
+        }
+        probabilityClasses.forEach(
+            function (className) {
+                const probability =
+                    Number(
+                        probabilities[
+                            className
+                        ] || 0
+                    );
+                const percentage =
+                    probability * 100;
+                const bar =
+                    document.getElementById(
+                        "probabilityBar" +
+                        className
+                    );
+                const value =
+                    document.getElementById(
+                        "probabilityValue" +
+                        className
+                    );
+                if (value) {
+                    value.textContent =
+                        percentage.toFixed(2) +
+                        "%";
+                }
+                if (bar) {
+                    bar.style.width =
+                        "0%";
+                    requestAnimationFrame(
+                        function () {
+                            bar.style.width =
+                                Math.max(
+                                    0,
+                                    Math.min(
+                                        100,
+                                        percentage
+                                    )
+                                ) + "%";
+                        }
+                    );
+                }
+            }
+        );
+    }
+    /* =========================================================
+       UPDATE QUALITY CHECK
+    ========================================================= */
+    function updateQualityCheck(
+        element,
+        passed
+    ) {
+        if (!element) {
+            return;
+        }
+        element.classList.remove(
+            "failed"
+        );
+        if (passed) {
+            element.textContent =
+                "✓";
+        } else {
+            element.textContent =
+                "×";
+            element.classList.add(
+                "failed"
+            );
+        }
+    }
+    /* =========================================================
+       DISPLAY IMAGE QUALITY
+    ========================================================= */
+    function displayImageQuality(
+        quality
+    ) {
+        if (!quality) {
+            return;
+        }
+        if (qualitySection) {
+            qualitySection.classList.remove(
+                "hidden"
+            );
+            qualitySection.classList.add(
+                "active"
+            );
+        }
+        /* Overall status */
+        if (qualityStatus) {
+            qualityStatus.textContent =
+                quality.quality_status ||
+                "Unavailable";
+            qualityStatus.className =
+                "quality-status-value";
+            if (
+                quality.quality_status ===
+                "Acceptable"
+            ) {
+                qualityStatus.classList.add(
+                    "acceptable"
+                );
+            } else if (
+                quality.quality_status ===
+                "Poor"
+            ) {
+                qualityStatus.classList.add(
+                    "poor"
+                );
+            }
+        }
+        /* Resolution */
+        if (resolutionValue) {
+            resolutionValue.textContent =
+                quality.width +
+                " × " +
+                quality.height;
+        }
+        updateQualityCheck(
+            resolutionCheck,
+            quality.resolution_ok
+        );
+        /* Brightness */
+        if (brightnessValue) {
+            brightnessValue.textContent =
+                Number(
+                    quality.brightness
+                ).toFixed(2);
+        }
+        updateQualityCheck(
+            brightnessCheck,
+            quality.brightness_ok
+        );
+        /* Contrast */
+        if (contrastValue) {
+            contrastValue.textContent =
+                Number(
+                    quality.contrast
+                ).toFixed(2);
+        }
+        updateQualityCheck(
+            contrastCheck,
+            quality.contrast_ok
+        );
+        /* Sharpness */
+        if (sharpnessValue) {
+            sharpnessValue.textContent =
+                Number(
+                    quality.sharpness
+                ).toFixed(2);
+        }
+        updateQualityCheck(
+            sharpnessCheck,
+            quality.sharpness_ok
+        );
+        /* Summary */
+        if (qualitySummary) {
+            qualitySummary.textContent =
+                quality.passed_checks +
+                " / " +
+                quality.total_checks +
+                " quality checks passed.";
+        }
+    }
+    /* =========================================================
+       RESET IMAGE QUALITY
+    ========================================================= */
+    function resetImageQuality() {
+        if (qualitySection) {
+            qualitySection.classList.add(
+                "hidden"
+            );
+            qualitySection.classList.remove(
+                "active"
+            );
+        }
+        if (qualityStatus) {
+            qualityStatus.textContent =
+                "—";
+            qualityStatus.className =
+                "quality-status-value";
+        }
+        if (resolutionValue) {
+            resolutionValue.textContent =
+                "—";
+        }
+        if (brightnessValue) {
+            brightnessValue.textContent =
+                "—";
+        }
+        if (contrastValue) {
+            contrastValue.textContent =
+                "—";
+        }
+        if (sharpnessValue) {
+            sharpnessValue.textContent =
+                "—";
+        }
+        if (qualitySummary) {
+            qualitySummary.textContent =
+                "";
+        }
+        [
+            resolutionCheck,
+            brightnessCheck,
+            contrastCheck,
+            sharpnessCheck
+        ].forEach(
+            function (element) {
+                if (element) {
+                    element.textContent =
+                        "—";
+                    element.classList.remove(
+                        "failed"
+                    );
+                }
+            }
+        );
+    }
+    /* =========================================================
+       RESET GRAD-CAM
+    ========================================================= */
+    function resetGradcam() {
+        if (gradcamSection) {
+            gradcamSection.classList.add(
+                "hidden"
+            );
+            gradcamSection.classList.remove(
+                "active"
+            );
+        }
+        if (gradcamOriginalImage) {
+            gradcamOriginalImage.removeAttribute(
+                "src"
+            );
+        }
+        if (gradcamHeatmapImage) {
+            gradcamHeatmapImage.removeAttribute(
+                "src"
+            );
+        }
+        if (gradcamOverlayImage) {
+            gradcamOverlayImage.removeAttribute(
+                "src"
+            );
+        }
+        if (gradcamPredictedClass) {
+            gradcamPredictedClass.textContent =
+                "—";
+        }
+    }
+    /* =========================================================
+       DISPLAY GRAD-CAM
+    ========================================================= */
+    function displayGradcam(
+        gradcam,
+        originalImage
+    ) {
+        if (
+            !gradcam ||
+            gradcam.available !== true ||
+            !gradcam.heatmap ||
+            !gradcam.overlay
+        ) {
+            console.warn(
+                "Grad-CAM is unavailable for this prediction.",
+                gradcam
+            );
+            resetGradcam();
+            return false;
+        }
+        if (gradcamSection) {
+            gradcamSection.classList.remove(
+                "hidden"
+            );
+            gradcamSection.classList.add(
+                "active"
+            );
+        }
+        if (
+            gradcamOriginalImage &&
+            originalImage
+        ) {
+            gradcamOriginalImage.src =
+                originalImage;
+        }
+        if (gradcamHeatmapImage) {
+            gradcamHeatmapImage.src =
+                gradcam.heatmap;
+        }
+        if (gradcamOverlayImage) {
+            gradcamOverlayImage.src =
+                gradcam.overlay;
+        }
+        if (gradcamPredictedClass) {
+            const prediction =
+                window.latestVisionGuardPrediction;
+            gradcamPredictedClass.textContent =
+                prediction &&
+                prediction.predicted_class
+                    ? prediction.predicted_class
+                    : "Unknown";
+        }
+        return true;
+    }
+    /* =========================================================
+       RESET REPORT
+    ========================================================= */
+    function resetReport() {
+        if (downloadReportButton) {
+            downloadReportButton.classList.add(
+                "hidden"
+            );
+            downloadReportButton.removeAttribute(
+                "href"
+            );
+        }
+        if (reportMessage) {
+            reportMessage.textContent =
+                "";
+            reportMessage.className =
+                "report-message";
+        }
+    }
+    /* =========================================================
+       RESET COMPLETE ANALYSIS
+    ========================================================= */
+    function resetAnalysis() {
+        window.latestVisionGuardPrediction =
+            null;
+        if (predictionResultCard) {
+            predictionResultCard.classList.remove(
+                "active"
+            );
+        }
+        resetProbabilityDistribution();
+        resetImageQuality();
+        resetGradcam();
+        resetReport();
+        if (selectedFileName) {
+            selectedFileName.textContent =
+                "";
+        }
+        if (selectedFileSize) {
+            selectedFileSize.textContent =
+                "";
+        }
+        if (uploadMessage) {
+            uploadMessage.textContent =
+                "";
+            uploadMessage.className =
+                "upload-message";
+        }
+    }
+    /* =========================================================
+       FILE SELECTION
+    ========================================================= */
+    if (octImageInput) {
+        octImageInput.addEventListener(
+            "change",
+            function () {
+                const file =
+                    octImageInput.files[0];
+                if (!file) {
+                    resetAnalysis();
+                    if (
+                        imagePreviewWrapper
+                    ) {
+                        imagePreviewWrapper.classList.remove(
+                            "active"
+                        );
+                    }
+                    if (analyzeButton) {
+                        analyzeButton.disabled =
+                            true;
+                    }
+                    return;
+                }
+                /*
+                 * Reset previous analysis.
+                 */
+                resetAnalysis();
+                /*
+                 * Validate image type.
+                 */
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png"
+                ];
+                if (
+                    !allowedTypes.includes(
+                        file.type
+                    )
+                ) {
+                    if (uploadMessage) {
+                        uploadMessage.textContent =
+                            "Please select a JPG, JPEG or PNG image.";
+                        uploadMessage.className =
+                            "upload-message error";
+                    }
+                    octImageInput.value =
+                        "";
+                    if (
+                        imagePreviewWrapper
+                    ) {
+                        imagePreviewWrapper.classList.remove(
+                            "active"
+                        );
+                    }
+                    if (analyzeButton) {
+                        analyzeButton.disabled =
+                            true;
+                    }
+                    return;
+                }
+                /*
+                 * Validate file size.
+                 */
+                const maxFileSize =
+                    10 * 1024 * 1024;
+                if (
+                    file.size >
+                    maxFileSize
+                ) {
+                    if (uploadMessage) {
+                        uploadMessage.textContent =
+                            "The selected image is too large. Please choose an image smaller than 10 MB.";
+                        uploadMessage.className =
+                            "upload-message error";
+                    }
+                    octImageInput.value =
+                        "";
+                    if (
+                        imagePreviewWrapper
+                    ) {
+                        imagePreviewWrapper.classList.remove(
+                            "active"
+                        );
+                    }
+                    if (analyzeButton) {
+                        analyzeButton.disabled =
+                            true;
+                    }
+                    return;
+                }
+                /*
+                 * Show filename.
+                 */
+                if (selectedFileName) {
+                    selectedFileName.textContent =
+                        file.name;
+                }
+                /*
+                 * Show file size.
+                 */
+                if (selectedFileSize) {
+                    selectedFileSize.textContent =
+                        formatFileSize(
+                            file.size
+                        );
+                }
+                /*
+                 * Preview image.
+                 */
+                const reader =
+                    new FileReader();
+                reader.onload =
+                    function (event) {
+                        if (imagePreview) {
+                            imagePreview.src =
+                                event.target.result;
+                        }
+                        if (
+                            imagePreviewWrapper
+                        ) {
+                            imagePreviewWrapper.classList.add(
+                                "active"
+                            );
+                        }
+                    };
+                reader.onerror =
+                    function () {
+                        if (uploadMessage) {
+                            uploadMessage.textContent =
+                                "The selected image could not be previewed. Please try another image.";
+                            uploadMessage.className =
+                                "upload-message error";
+                        }
+                    };
+                reader.readAsDataURL(
+                    file
+                );
+                /*
+                 * Enable analysis.
+                 */
+                if (analyzeButton) {
+                    analyzeButton.disabled =
+                        false;
+                }
+                if (uploadMessage) {
+                    uploadMessage.textContent =
+                        "Image selected successfully. Click Analyze Image to continue.";
+                    uploadMessage.className =
+                        "upload-message success";
+                }
+            }
+        );
+    }
+    /* =========================================================
+       PREDICTION API
+    ========================================================= */
+    if (predictionForm) {
+        predictionForm.addEventListener(
+            "submit",
+            async function (event) {
+                event.preventDefault();
+                const file =
+                    octImageInput
+                        ? octImageInput.files[0]
+                        : null;
+                if (!file) {
+                    if (uploadMessage) {
+                        uploadMessage.textContent =
+                            "Please select an OCT image first.";
+                        uploadMessage.className =
+                            "upload-message error";
+                    }
+                    return;
+                }
+                /*
+                 * Reset previous Grad-CAM.
+                 */
+                resetGradcam();
+                /*
+                 * Hide old result.
+                 */
+                if (predictionResultCard) {
+                    predictionResultCard.classList.remove(
+                        "active"
+                    );
+                }
+                /*
+                 * CSRF token.
+                 */
+                const csrfInput =
+                    predictionForm.querySelector(
+                        "[name=csrfmiddlewaretoken]"
+                    );
+                const csrfToken =
+                    csrfInput
+                        ? csrfInput.value
+                        : "";
+                /*
+                 * FormData.
+                 */
+                const formData =
+                    new FormData();
+                formData.append(
+                    "image",
+                    file
+                );
+                /*
+                 * Disable Analyze button.
+                 */
+                if (analyzeButton) {
+                    analyzeButton.disabled =
+                        true;
+                    analyzeButton.innerHTML =
+                        "Analyzing...";
+                }
+                if (uploadMessage) {
+                    uploadMessage.textContent =
+                        "VisionGuard AI is analyzing the OCT image.";
+                    uploadMessage.className =
+                        "upload-message";
+                }
+                try {
+                    const response =
+                        await fetch(
+                            "/api/predict/",
+                            {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRFToken":
+                                        csrfToken
+                                },
+                                body:
+                                    formData
+                            }
+                        );
+                    let data;
+                    try {
+                        data =
+                            await response.json();
+                    } catch (
+                        jsonError
+                    ) {
+                        throw new Error(
+                            "The server returned an invalid response."
+                        );
+                    }
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+                        throw new Error(
+                            data.error ||
+                            "Prediction request failed."
+                        );
+                    }
+                    const prediction =
+                        data.prediction;
+                    if (
+                        !prediction ||
+                        typeof prediction !==
+                            "object"
+                    ) {
+                        throw new Error(
+                            "The AI service returned an invalid prediction."
+                        );
+                    }
+                    /*
+                     * Save latest prediction
+                     * for PDF report.
+                     */
+                    window.latestVisionGuardPrediction =
+                        prediction;
+                    /*
+                     * Predicted class.
+                     */
+                    if (predictedClass) {
+                        predictedClass.textContent =
+                            prediction.predicted_class;
+                    }
+                    /*
+                     * Confidence.
+                     */
+                    if (predictionConfidence) {
+                        predictionConfidence.textContent =
+                            Number(
+                                prediction.confidence_percentage
+                            ).toFixed(2) +
+                            "%";
+                    }
+                    /*
+                     * Probabilities.
+                     */
+                    displayProbabilityDistribution(
+                        prediction.probabilities
+                    );
+                    /*
+                     * Image quality.
+                     */
+                    displayImageQuality(
+                        prediction.quality
+                    );
+                    /*
+                     * Grad-CAM.
+                     */
+                    const gradcamDisplayed =
+                        displayGradcam(
+                            prediction.gradcam,
+                            imagePreview
+                                ? imagePreview.src
+                                : ""
+                        );
+                    /*
+                     * Show result.
+                     */
+                    if (
+                        predictionResultCard
+                    ) {
+                        predictionResultCard.classList.add(
+                            "active"
+                        );
+                    }
+                    /*
+                     * Success message.
+                     */
+                    if (uploadMessage) {
+                        if (
+                            gradcamDisplayed
+                        ) {
+                            uploadMessage.textContent =
+                                "Image analyzed successfully. Prediction and Grad-CAM explanation are available.";
+                            uploadMessage.className =
+                                "upload-message success";
+                        } else {
+                            uploadMessage.textContent =
+                                "Image analyzed successfully. Prediction is available, but the Grad-CAM explanation could not be generated.";
+                            uploadMessage.className =
+                                "upload-message";
+                        }
+                    }
+                    /*
+                     * Scroll to result.
+                     */
+                    if (
+                        predictionResultCard
+                    ) {
+                        setTimeout(
+                            function () {
+                                predictionResultCard.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start"
+                                });
+                            },
+                            100
+                        );
+                    }
+                    console.log(
+                        "VisionGuard AI prediction:",
+                        prediction
+                    );
+                } catch (error) {
+                    console.error(
+                        "Prediction error:",
+                        error
+                    );
+                    window.latestVisionGuardPrediction =
+                        null;
+                    if (
+                        predictionResultCard
+                    ) {
+                        predictionResultCard.classList.remove(
+                            "active"
+                        );
+                    }
+                    resetProbabilityDistribution();
+                    resetImageQuality();
+                    resetGradcam();
+                    resetReport();
+                    if (uploadMessage) {
+                        uploadMessage.textContent =
+                            error.message ||
+                            "Unable to analyze the image. Please try again.";
+                        uploadMessage.className =
+                            "upload-message error";
+                    }
+                } finally {
+                    if (analyzeButton) {
+                        analyzeButton.disabled =
+                            false;
+                        analyzeButton.innerHTML =
+                            "Analyze Image <span>→</span>";
+                    }
+                }
+            }
+        );
+    }
+    /* =========================================================
+       GENERATE PDF REPORT
+    ========================================================= */
+    async function generatePdfReport(
+        file,
+        prediction
+    ) {
+        if (
+            !file ||
+            !prediction
+        ) {
+            if (reportMessage) {
+                reportMessage.textContent =
+                    "A completed analysis is required before generating a report.";
+                reportMessage.className =
+                    "report-message error";
+            }
+            return;
+        }
+        const csrfInput =
+            predictionForm
+                ? predictionForm.querySelector(
+                    "[name=csrfmiddlewaretoken]"
+                )
+                : null;
+        const csrfToken =
+            csrfInput
+                ? csrfInput.value
+                : "";
+        const formData =
+            new FormData();
+        formData.append(
+            "image",
+            file
+        );
+        formData.append(
+            "prediction",
+            JSON.stringify(
+                prediction
+            )
+        );
+        if (generateReportButton) {
+            generateReportButton.disabled =
+                true;
+            generateReportButton.innerHTML =
+                "Generating Report...";
+        }
+        if (reportMessage) {
+            reportMessage.textContent =
+                "VisionGuard AI is preparing your PDF report.";
+            reportMessage.className =
+                "report-message";
+        }
+        if (downloadReportButton) {
+            downloadReportButton.classList.add(
+                "hidden"
+            );
+        }
+        try {
+            const response =
+                await fetch(
+                    "/reports/generate/",
+                    {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken":
+                                csrfToken
+                        },
+                        body:
+                            formData
+                    }
+                );
+            let data;
+            try {
+                data =
+                    await response.json();
+            } catch (
+                jsonError
+            ) {
+                throw new Error(
+                    "The report server returned an invalid response."
+                );
+            }
+            if (
+                !response.ok ||
+                !data.success
+            ) {
+                throw new Error(
+                    data.error ||
+                    "The PDF report could not be generated."
+                );
+            }
+            if (reportMessage) {
+                reportMessage.textContent =
+                    "PDF report generated successfully.";
+                reportMessage.className =
+                    "report-message success";
+            }
+            if (
+                downloadReportButton
+            ) {
+                downloadReportButton.href =
+                    data.download_url ||
+                    "/reports/download/";
+                downloadReportButton.classList.remove(
+                    "hidden"
+                );
+            }
+        } catch (error) {
+            console.error(
+                "Report generation error:",
+                error
+            );
+            if (reportMessage) {
+                reportMessage.textContent =
+                    error.message ||
+                    "Unable to generate the PDF report.";
+                reportMessage.className =
+                    "report-message error";
+            }
+            if (
+                downloadReportButton
+            ) {
+                downloadReportButton.classList.add(
+                    "hidden"
+                );
+            }
+        } finally {
+            if (
+                generateReportButton
+            ) {
+                generateReportButton.disabled =
+                    false;
+                generateReportButton.innerHTML =
+                    "Generate PDF Report <span>↓</span>";
+            }
+        }
+    }
+    /* =========================================================
+       GENERATE REPORT BUTTON
+    ========================================================= */
+    if (generateReportButton) {
+        generateReportButton.addEventListener(
+            "click",
+            function () {
+                const file =
+                    octImageInput
+                        ? octImageInput.files[0]
+                        : null;
+                const prediction =
+                    window.latestVisionGuardPrediction;
+                generatePdfReport(
+                    file,
+                    prediction
+                );
+            }
+        );
+    }
+    /* =========================================================
+       INITIAL STATE
+    ========================================================= */
+    resetProbabilityDistribution();
+    resetImageQuality();
+    resetGradcam();
+    resetReport();
+    if (analyzeButton) {
+        analyzeButton.disabled =
+            true;
+    }
+});
+</script>
+
+
+
+{% endblock %}

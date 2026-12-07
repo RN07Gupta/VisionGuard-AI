@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History | VisionGuard AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .navbar {
+            background: #101b35;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e8eefc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 32px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 22px 0 12px;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #68758b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #d7dfed;
+            border-radius: 8px;
+            background: white;
+            color: #2459c4;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #edf3ff;
+        }
+
+        .button-primary {
+            background: #2459c4;
+            border-color: #2459c4;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #1949a8;
+            color: white;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: white;
+            border: 1px solid #e1e7f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary-label {
+            color: #68758b;
+            font-size: 13px;
+        }
+
+        .summary-number {
+            margin-top: 6px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #2459c4;
+        }
+
+        .record-list {
+            display: grid;
+            gap: 22px;
+        }
+
+        .record {
+            background: white;
+            border: 1px solid #e1e7f0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(20, 38, 70, 0.04);
+            min-width: 0;
+        }
+
+        .record-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .record-date {
+            color: #68758b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .record-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 21px;
+        }
+
+        .class-code {
+            padding: 4px 8px;
+            background: #edf3ff;
+            color: #2459c4;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .confidence {
+            color: #68758b;
+            font-size: 13px;
+        }
+
+        .confidence strong {
+            display: block;
+            color: #172033;
+            font-size: 23px;
+            margin-top: 5px;
+        }
+
+        .record-body {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+            gap: 24px;
+        }
+
+        .image-panel {
+            min-width: 0;
+        }
+
+        .oct-image {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: contain;
+            background: #f0f3f8;
+            border-radius: 9px;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #68758b;
+        }
+
+        .details {
+            min-width: 0;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .detail-box {
+            padding: 14px;
+            background: #f7f9fc;
+            border: 1px solid #e8edf5;
+            border-radius: 9px;
+        }
+
+        .detail-label {
+            color: #68758b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .quality-list {
+            padding-left: 20px;
+            margin: 0;
+            color: #566278;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .quality-list strong {
+            color: #172033;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .empty {
+            padding: 48px 24px;
+            text-align: center;
+            background: white;
+            border: 1px solid #e1e7f0;
+            border-radius: 14px;
+        }
+
+        .empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            max-width: 550px;
+            margin: 0 auto 22px;
+            color: #68758b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 28px 0;
+            font-size: 14px;
+        }
+
+        .disclaimer {
+            margin-top: 26px;
+            padding: 16px;
+            background: #fff8e8;
+            border: 1px solid #f0dfb6;
+            color: #74551a;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 760px) {
+            .record-body {
+                grid-template-columns: 1fr;
+            }
+
+            .record-title {
+                font-size: 19px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .oct-image {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .record {
+                padding: 16px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="/dashboard/">VisionGuard AI</a>
+
+        <div class="nav-links">
+            <a href="/dashboard/">Dashboard</a>
+            {% comment %} <a href="/reports/">Reports</a> {% endcomment %}
+            <a href="{% url 'analysis_history' %}">Analysis History</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="page-heading">
+            <div>
+                <h1>Analysis History</h1>
+                <p class="subtitle">
+                    Review your previously saved OCT analyses and reports.
+                </p>
+            </div>
+
+            <a class="button button-primary" href="/dashboard/">
+                + New Analysis
+            </a>
+        </header>
+
+        <section class="summary">
+            <div>
+                <div class="summary-label">Saved analyses</div>
+                <div class="summary-number">
+                    {{ page_obj.paginator.count }}
+                </div>
+            </div>
+
+            <div class="summary-label">
+                Newest analyses appear first
+            </div>
+        </section>
+
+        {% if records %}
+
+            <section class="record-list">
+
+                {% for record in records %}
+
+                    <article class="record">
+
+                        <div class="record-top">
+                            <div>
+                                <div class="record-date">
+                                    {{ record.created_at|date:"M d, Y · h:i A" }}
+                                </div>
+
+                                <h2 class="record-title">
+                                    {{ record.get_predicted_class_display }}
+
+                                    <span class="class-code">
+                                        {{ record.predicted_class }}
+                                    </span>
+                                </h2>
+                            </div>
+
+                            <div class="confidence">
+                                Model confidence
+                                <strong>
+                                    {{ record.confidence_percentage|floatformat:2 }}%
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="record-body">
+
+                            <div class="image-panel">
+
+                                {% if record.original_image %}
+
+                                    <a
+                                        href="{% url 'analysis_file' record.pk 'original' %}"
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+                                        <img
+                                            class="oct-image"
+                                            src="{% url 'analysis_file' record.pk 'original' %}"
+                                            alt="Original OCT image for analysis {{ record.pk }}"
+                                            loading="lazy"
+                                        >
+                                    </a>
+
+                                    <div class="image-caption">
+                                        Original OCT image · Analysis #{{ record.pk }}
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="empty">
+                                        Original image unavailable
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="details">
+
+                                <div class="detail-grid">
+
+                                    <div class="detail-box">
+                                        <div class="detail-label">
+                                            Analysis ID
+                                        </div>
+                                        <div class="detail-value">
+                                            #{{ record.pk }}
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <div class="detail-label">
+                                            Grad-CAM
+                                        </div>
+                                        <div class="detail-value">
+                                            {% if record.gradcam_available %}
+                                                Available
+                                            {% else %}
+                                                Not available
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <h3>Image quality</h3>
+
+                                {% if record.image_quality %}
+
+                                    <ul class="quality-list">
+
+                                        {% for key, value in record.image_quality.items %}
+
+                                            <li>
+                                                <strong>{{ key|title }}:</strong>
+
+                                                {% if value.items %}
+
+                                                    {% for subkey, subvalue in value.items %}
+
+                                                        {{ subkey|title }}: {{ subvalue }}
+
+                                                        {% if not forloop.last %}
+                                                            ·
+                                                        {% endif %}
+
+                                                    {% endfor %}
+
+                                                {% elif value %}
+
+                                                    {{ value }}
+
+                                                {% else %}
+
+                                                    Not provided
+
+                                                {% endif %}
+                                            </li>
+
+                                        {% endfor %}
+
+                                    </ul>
+
+                                {% else %}
+
+                                    <p class="quality-list">
+                                        Quality information was not saved.
+                                    </p>
+
+                                {% endif %}
+
+                                <div class="actions">
+
+                                    <!-- NEW: Open the full analysis detail page -->
+                                    <a
+                                        class="button button-primary"
+                                        href="{% url 'analysis_detail' record.pk %}"
+                                    >
+                                        View Details
+                                    </a>
+
+                                    {% if record.heatmap_image %}
+
+                                        <a
+                                            class="button"
+                                            href="{% url 'analysis_file' record.pk 'heatmap' %}"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            View Heatmap
+                                        </a>
+
+                                    {% endif %}
+
+                                    {% if record.gradcam_overlay %}
+
+                                        <a
+                                            class="button"
+                                            href="{% url 'analysis_file' record.pk 'overlay' %}"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            View Overlay
+                                        </a>
+
+                                    {% endif %}
+
+                                    {% if record.pdf_report %}
+
+                                        <a
+                                            class="button button-primary"
+                                            href="{% url 'analysis_file' record.pk 'pdf' %}"
+                                        >
+                                            Download PDF
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+            {% if page_obj.paginator.num_pages > 1 %}
+
+                <nav class="pagination" aria-label="History pagination">
+
+                    {% if page_obj.has_previous %}
+
+                        <a
+                            class="button"
+                            href="?page={{ page_obj.previous_page_number }}"
+                        >
+                            &larr; Previous
+                        </a>
+
+                    {% endif %}
+
+                    <span>
+                        Page {{ page_obj.number }}
+                        of {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+
+                        <a
+                            class="button"
+                            href="?page={{ page_obj.next_page_number }}"
+                        >
+                            Next &rarr;
+                        </a>
+
+                    {% endif %}
+
+                </nav>
+
+            {% endif %}
+
+        {% else %}
+
+            <section class="empty">
+                <h2>No analysis history yet</h2>
+
+                <p>
+                    Once you run an OCT analysis and save its report,
+                    it will appear here. You can then revisit its image,
+                    available Grad-CAM results and PDF report.
+                </p>
+
+                <a class="button button-primary" href="/dashboard/">
+                    Start Your First Analysis
+                </a>
+            </section>
+
+        {% endif %}
+
+        <p class="disclaimer">
+            <strong>Medical disclaimer:</strong>
+            VisionGuard AI provides AI-generated screening support for
+            educational purposes. Model confidence is not a clinical
+            probability or a confirmed diagnosis. Historical predictions
+            alone do not establish disease progression. Consult a qualified
+            eye-care professional for medical interpretation.
+        </p>
+
+    </main>
+
+</body>
+</html>

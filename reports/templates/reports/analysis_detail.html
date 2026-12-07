@@ -1,0 +1,378 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Details | VisionGuard AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        nav {
+            background: #101b35;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand { font-size: 21px; font-weight: bold; }
+
+        nav a {
+            color: #e8eefc;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 32px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2459c4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        h1 { margin: 0 0 8px; font-size: 30px; }
+        h2 { margin-top: 0; font-size: 19px; }
+        .muted { color: #68758b; font-size: 14px; }
+
+        .button {
+            display: inline-block;
+            background: #2459c4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e7f0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(20, 38, 70, .04);
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
+        .result {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2459c4;
+            margin: 10px 0;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        .metric:last-child { border-bottom: none; }
+
+        .metric span:first-child { color: #68758b; }
+        .metric strong { text-align: right; overflow-wrap: anywhere; }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .image-panel {
+            border: 1px solid #e4e9f2;
+            border-radius: 10px;
+            padding: 12px;
+            min-width: 0;
+        }
+
+        .image-panel h3 {
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .scan {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #f0f3f8;
+            border-radius: 8px;
+        }
+
+        .missing {
+            min-height: 150px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #7a8598;
+            font-size: 13px;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .probability { margin: 18px 0; }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .bar {
+            height: 9px;
+            background: #e8edf6;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #3974e8;
+            border-radius: 99px;
+        }
+
+        .quality-item {
+            padding: 11px 0;
+            border-bottom: 1px solid #edf0f5;
+            overflow-wrap: anywhere;
+        }
+
+        .quality-item:last-child { border-bottom: none; }
+
+        .disclaimer {
+            background: #fff8e8;
+            border: 1px solid #f0dfb6;
+            color: #74551a;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #778196;
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            .grid, .image-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 25px; }
+            nav a { margin-left: 0; margin-right: 14px; }
+            .scan { height: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="brand">VisionGuard AI</div>
+        <div>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="{% url 'analysis_history' %}">Analysis History</a>
+            {% comment %} <a href="/reports/">Reports</a>  {% endcomment %}
+        </div>
+    </nav>
+
+    <main class="container">
+        <a class="back" href="{% url 'analysis_history' %}">
+            &larr; Back to Analysis History
+        </a>
+
+        <div class="heading">
+            <div>
+                <h1>Analysis Details</h1>
+                <div class="muted">
+                    Analysis date: {{ record.created_at|date:"d M Y, h:i A" }}
+                </div>
+            </div>
+
+            {% if record.pdf_report %}
+                <a class="button"
+                   href="{% url 'analysis_file' record.pk 'pdf' %}">
+                    Download PDF Report
+                </a>
+            {% endif %}
+        </div>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Prediction Summary</h2>
+                <div class="muted">Predicted class</div>
+                <div class="result">{{ record.get_predicted_class_display }}</div>
+
+                <div class="metric">
+                    <span>Model confidence score</span>
+                    <strong>{{ record.confidence_percentage|floatformat:2 }}%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Grad-CAM explanation</span>
+                    <strong>
+                        {% if record.gradcam_available %}
+                            Available
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="metric">
+                    <span>Record ID</span>
+                    <strong>#{{ record.pk }}</strong>
+                </div>
+
+                <p class="muted">
+                    The confidence score reflects the model's output for this
+                    image. It is not a clinical probability or a confirmed diagnosis.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Image Quality Assessment</h2>
+
+                {% if record.image_quality %}
+                    {% for key, value in record.image_quality.items %}
+                        <div class="quality-item">
+                            <strong>{{ key|title }}</strong><br>
+                            <span class="muted">{{ value }}</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="muted">
+                        Image quality details were not saved for this analysis.
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>OCT Image and Grad-CAM Explanation</h2>
+            <p class="muted">
+                Grad-CAM highlights image regions that contributed to the model's
+                prediction. These regions are explanatory visualizations, not
+                independently confirmed disease locations.
+            </p>
+
+            <div class="image-grid">
+                <div class="image-panel">
+                    <h3>Original OCT Image</h3>
+                    {% if record.original_image %}
+                        <img class="scan"
+                             src="{% url 'analysis_file' record.pk 'original' %}"
+                             alt="Original OCT scan">
+                    {% else %}
+                        <div class="missing">Original image unavailable</div>
+                    {% endif %}
+                </div>
+
+                <div class="image-panel">
+                    <h3>Grad-CAM Heatmap</h3>
+                    {% if record.heatmap_image %}
+                        <img class="scan"
+                             src="{% url 'analysis_file' record.pk 'heatmap' %}"
+                             alt="Grad-CAM heatmap">
+                    {% else %}
+                        <div class="missing">Heatmap unavailable</div>
+                    {% endif %}
+                </div>
+
+                <div class="image-panel">
+                    <h3>Grad-CAM Overlay</h3>
+                    {% if record.gradcam_overlay %}
+                        <img class="scan"
+                             src="{% url 'analysis_file' record.pk 'overlay' %}"
+                             alt="Grad-CAM overlay on OCT scan">
+                    {% else %}
+                        <div class="missing">Overlay unavailable</div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Class Probability Scores</h2>
+            <p class="muted">
+                These are the model's output scores for the four supported classes.
+            </p>
+
+            {% if record.probabilities %}
+                {% for class_name, score in record.probabilities.items %}
+                    <div class="probability">
+                        <div class="probability-label">
+                            <strong>{{ class_name }}</strong>
+                            <span>
+                                {% widthratio score 1 100 %}%
+                            </span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill"
+                                 style="width: {% widthratio score 1 100 %}%;"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted">
+                    Probability scores were not saved for this analysis.
+                </p>
+            {% endif %}
+        </section>
+
+        <div class="disclaimer">
+            <strong>Important medical notice:</strong>
+            VisionGuard AI provides an educational image-analysis and screening
+            aid. Its output is not a medical diagnosis and should not replace
+            examination by a qualified eye-care professional. Please consult a
+            clinician for interpretation and decisions about care.
+        </div>
+    </main>
+
+    <footer>
+        VisionGuard AI &copy; {% now "Y" %} · OCT Image Analysis
+    </footer>
+</body>
+</html>

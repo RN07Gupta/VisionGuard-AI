@@ -1,0 +1,341 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="VisionGuard AI - AI-Powered OCT Eye Disease Screening">
+
+    <title>
+        {% block title %}
+            VisionGuard AI
+        {% endblock %}
+    </title>
+
+
+    <!-- =========================================================
+         GLOBAL CSS
+         ========================================================= -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+
+    <!-- =========================================================
+         PAGE-SPECIFIC CSS
+         ========================================================= -->
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         BACKGROUND EFFECTS
+         ========================================================= -->
+
+    <div class="page-background">
+
+        <div class="background-grid"></div>
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NAVBAR
+         ========================================================= -->
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <div class="navbar-container">
+
+
+                <!-- =================================================
+                     LOGO
+                     ================================================= -->
+
+                <a href="{% url 'home' %}"
+                   class="brand">
+
+                    <span class="brand-mark">
+                        VG
+                    </span>
+
+                    <span class="brand-text">
+
+                        <span class="brand-name">
+                            VisionGuard
+                        </span>
+
+                        <span class="brand-ai">
+                            AI
+                        </span>
+
+                    </span>
+
+                </a>
+
+
+                <!-- =================================================
+                     DESKTOP NAVIGATION
+                     ================================================= -->
+
+                <div class="nav-links">
+
+                    <a href="{% url 'home' %}"
+                       class="nav-link">
+
+                        Home
+
+                    </a>
+
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'dashboard' %}"
+                           class="nav-link">
+
+                            Dashboard
+
+                        </a>
+
+                        <a href="{% url 'logout' %}"
+                           class="nav-link nav-logout">
+
+                            Logout
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="nav-link">
+
+                            Login
+
+                        </a>
+
+                        <a href="{% url 'register' %}"
+                           class="nav-button">
+
+                            Get Started
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =================================================
+                     MOBILE MENU BUTTON
+                     ================================================= -->
+
+                <button class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        type="button"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false">
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                </button>
+
+
+            </div>
+
+        </nav>
+
+
+        <!-- =========================================================
+             MOBILE NAVIGATION
+             ========================================================= -->
+
+        <div class="mobile-nav"
+             id="mobileNav">
+
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}">
+                    Get Started
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         DJANGO MESSAGES
+         ========================================================= -->
+
+    {% if messages %}
+
+        <div class="messages-container">
+
+            {% for message in messages %}
+
+                <div class="message message-{{ message.tags }}">
+
+                    <span>
+                        {{ message }}
+                    </span>
+
+                    <button type="button"
+                            class="message-close"
+                            onclick="this.parentElement.remove()">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================================
+         MAIN CONTENT
+         ========================================================= -->
+
+    <main class="site-main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <span class="brand-mark">
+                        VG
+                    </span>
+
+                    <span>
+                        VisionGuard AI
+                    </span>
+
+                </div>
+
+                <p>
+                    AI-powered OCT retinal image analysis
+                    with explainable AI.
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <span>
+                    Academic Prototype
+                </span>
+
+                <span class="footer-dot">
+                    •
+                </span>
+
+                <span>
+                    B.Tech CSE
+                </span>
+
+                <span class="footer-dot">
+                    •
+                </span>
+
+                <span>
+                    2026
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                VisionGuard AI is an academic screening-support
+                prototype and not a diagnostic replacement.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         GLOBAL JAVASCRIPT
+         ========================================================= -->
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+
+</body>
+
+</html>
