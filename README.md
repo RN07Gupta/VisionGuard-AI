@@ -70,8 +70,32 @@ Weighted average	0.93	0.92	0.92	10,933
 The model performs strongly on CNV and NORMAL images. DRUSEN has comparatively lower precision, indicating a higher proportion of false-positive predictions for this class.
 Explainable AI — Grad-CAM
 Grad-CAM produces heatmaps highlighting image regions that contribute to the model's predicted class. These visualizations provide additional insight into model behavior but do not establish clinical correctness or confirm disease localization.
-<!-- Add Grad-CAM examples and the confusion matrix here using Markdown image links. -->Application Screenshots
-<!-- Upload screenshots of the homepage, image upload, prediction results, Grad-CAM output and report interface, then add Markdown image links here. -->Installation and Setup
+<!-- Add Grad-CAM examples and the confusion matrix here using Markdown image links. -->
+Application Screenshots
+## Application Screenshots
+
+### Home Page
+![Home Page](screenshots/homepage.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### OCT Image Upload
+![OCT Image Upload](screenshots/image_upload.png)
+
+### Disease Prediction
+![Disease Prediction](screenshots/prediction.png)
+
+### Grad-CAM Visualization
+![Grad-CAM](screenshots/gradcam.png)
+
+### Analysis History
+![Analysis History](screenshots/history.png)
+
+## Installation and Setup
 1. Clone the repository
 git clone https://github.com/RN07Gupta/VisionGuard-AI.git
 cd VisionGuard-AI
@@ -104,7 +128,7 @@ Future Scope
 - Conduct clinical validation with qualified ophthalmologists.
 - Explore secure cloud deployment and integration with clinical workflows.
 Contributors
-- Aryan Gupta
+- Aryan Gupta, Abhishek Pal, Chandan Maurya
 <!-- Add other project contributors and their roles before publication. -->Disclaimer
 VisionGuard AI is intended for academic and research purposes. It has not been established as a clinically validated diagnostic system and must not be used as a substitute for professional medical advice, diagnosis or treatment.
 License
